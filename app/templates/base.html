@@ -4,23 +4,65 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block judul %}Skrining Prioritas Konseling{% endblock %}</title>
+  <meta name="description" content="Kuesioner singkat untuk membantu konselor menentukan prioritas tawaran konseling. Bukan diagnosis.">
+  <link rel="icon" href="{{ url_for('static', filename='tema/img/favicon.png') }}">
+  <!-- Tema: Style (BootstrapMade). Sumber dan lisensi: lihat README. Font Google tidak dimuat (memakai font sistem). -->
+  {% set t = 'tema/vendor/' %}
+  <link rel="stylesheet" href="{{ url_for('static', filename=t+'bootstrap/css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename=t+'bootstrap-icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename=t+'aos/aos.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename=t+'glightbox/css/glightbox.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename=t+'swiper/swiper-bundle.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='tema/css/main.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
-  <header class="situs">
-    <div class="wadah">
-      <a class="merek" href="{{ url_for('pages.beranda') }}">Skrining Prioritas Konseling</a>
-      <span class="sub">Program Studi Informatika, UNP (prototipe akademik)</span>
+<body class="{% block kelas_body %}index-page{% endblock %}">
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+      <a href="{{ url_for('pages.beranda') }}" class="logo d-flex align-items-center"></a>
+      <nav id="navmenu" class="navmenu">
+        <a href="{{ url_for('pages.beranda') }}" class="logo d-flex align-items-center justify-content-center active">
+          <h1 class="sitename">Skrining Konseling</h1>
+        </a>
+        <ul>
+          <li><a href="{{ url_for('pages.beranda') }}#hero">Beranda</a></li>
+          <li><a href="{{ url_for('pages.beranda') }}#tentang">Tentang</a></li>
+          <li><a href="{{ url_for('pages.beranda') }}#kuesioner">Kuesioner</a></li>
+          <li><a href="{{ url_for('pages.beranda') }}#faq">Tanya jawab</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
     </div>
   </header>
-  <main class="wadah">
+
+  <main class="main">
     {% block isi %}{% endblock %}
   </main>
-  <footer class="situs">
-    <div class="wadah">
-      Prototipe tugas kuliah dengan data sintetis. Hasil bukan diagnosis dan tidak menggantikan penilaian konselor.
+
+  <footer id="footer" class="footer dark-background">
+    <div class="container">
+      <div class="copyright text-center">
+        <p>Prototipe tugas kuliah Artificial Intelligence, Informatika UNP. Data sintetis. Hasil bukan diagnosis dan tidak menggantikan penilaian konselor.</p>
+      </div>
+      <div class="credits">
+        Tampilan memakai tema Style, dirancang oleh <a href="https://bootstrapmade.com/">BootstrapMade</a> &amp; <a href="https://foliopage.com">FolioPage</a>
+      </div>
     </div>
   </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  {% set v = 'tema/vendor/' %}
+  <script src="{{ url_for('static', filename=v+'bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename=v+'aos/aos.js') }}"></script>
+  <script src="{{ url_for('static', filename=v+'purecounter/purecounter_vanilla.js') }}"></script>
+  <script src="{{ url_for('static', filename=v+'typed.js/typed.umd.js') }}"></script>
+  <script src="{{ url_for('static', filename=v+'waypoints/noframework.waypoints.js') }}"></script>
+  <script src="{{ url_for('static', filename=v+'glightbox/js/glightbox.min.js') }}"></script>
+  <script src="{{ url_for('static', filename=v+'imagesloaded/imagesloaded.pkgd.min.js') }}"></script>
+  <script src="{{ url_for('static', filename=v+'isotope-layout/isotope.pkgd.min.js') }}"></script>
+  <script src="{{ url_for('static', filename=v+'swiper/swiper-bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='tema/js/main.js') }}"></script>
   {% block skrip %}{% endblock %}
 </body>
 </html>

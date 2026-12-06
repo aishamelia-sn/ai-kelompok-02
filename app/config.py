@@ -29,4 +29,4 @@ class Config:
     CONFIG_PATH = Path(os.environ.get("MODEL_CONFIG", ROOT / "models" / "config.json"))
     DB_PATH = Path(os.environ.get("DB_PATH", ROOT / "log_screening.db"))
     KONSELOR_TOKEN = os.environ.get("KONSELOR_TOKEN", "")
-    KONTAK = os.environ.get("KONTAK_KONSELING", "Layanan BK LP3S UNP, Rektorat Bagonjong Lt. 3, Air Tawar Padang. WhatsApp/telepon 0811-6611-026, telepon kantor 0751-7058692, email layananbk@unp.ac.id")
+    KONTAK = os.environ.get("KONTAK_KONSELING", "[ISI kontak resmi Unit Layanan Konseling kampus]")

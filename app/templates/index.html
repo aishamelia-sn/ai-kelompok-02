@@ -1,48 +1,162 @@
 {% extends "base.html" %}
 {% block isi %}
-<section class="intro">
-  <h1>Seberapa berat bebanmu belakangan ini?</h1>
-  <p>Isi delapan pertanyaan singkat. Hasilnya membantu konselor menentukan siapa yang lebih dulu ditawari sesi konseling.</p>
-  <p class="catatan"><strong>Ini bukan tes psikologi dan bukan diagnosis.</strong> {{ disclaimer }}</p>
+<!-- Hero -->
+<section id="hero" class="hero section">
+  <div class="container">
+    <div class="row g-0 align-items-center">
+      <div class="col-lg-6 hero-content" data-aos="fade-right" data-aos-delay="100">
+        <div class="content-wrapper">
+          <h1 class="hero-title">Kenali <span class="typed" data-typed-items="bebanmu, jam tidurmu, waktu istirahatmu, dukungan di sekitarmu"></span></h1>
+          <p class="lead">Isi delapan pertanyaan singkat. Hasilnya membantu konselor menentukan siapa yang lebih dulu ditawari sesi konseling. Ini bukan tes psikologi dan bukan diagnosis.</p>
+          <div class="hero-stats" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-item"><span class="purecounter" data-purecounter-start="0" data-purecounter-end="{{ kuesioner|length }}" data-purecounter-duration="2">0</span><span class="stat-label">Pertanyaan</span></div>
+            <div class="stat-item"><span class="purecounter" data-purecounter-start="0" data-purecounter-end="2" data-purecounter-duration="2">0</span><span class="stat-label">Menit</span></div>
+            <div class="stat-item"><span class="purecounter" data-purecounter-start="0" data-purecounter-end="0" data-purecounter-duration="1">0</span><span class="stat-label">Nama atau NIM disimpan</span></div>
+          </div>
+          <div class="hero-actions" data-aos="fade-up" data-aos-delay="300">
+            <a href="#kuesioner" class="btn btn-primary">Mulai kuesioner</a>
+            <a href="#tentang" class="btn btn-outline">Pelajari dulu</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 hero-image" data-aos="fade-left" data-aos-delay="200">
+        <div class="image-container">
+          <div class="floating-elements">
+            <div class="floating-card card-1"><i class="bi bi-moon-stars"></i><span>Tidur</span></div>
+            <div class="floating-card card-2"><i class="bi bi-people"></i><span>Dukungan</span></div>
+            <div class="floating-card card-3"><i class="bi bi-journal-check"></i><span>Beban kuliah</span></div>
+          </div>
+          <div class="hero-main-image hero-ilustrasi" role="img" aria-label="Ilustrasi kepedulian"><i class="bi bi-heart-pulse"></i></div>
+          <div class="image-overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<form id="form-skrining" novalidate>
-  {% for q in kuesioner %}
-  <fieldset class="butir">
-    <legend><span class="no">{{ loop.index }}</span> {{ q.tanya }}</legend>
-    <p class="bantuan" id="b_{{ q.id }}">{{ q.bantuan }}</p>
-    {% if q.tipe == "angka" %}
-      <input id="{{ q.id }}" name="{{ q.id }}" type="number" inputmode="decimal" step="{{ q.langkah }}"
-             min="{{ q.min }}" max="{{ q.max }}" required aria-describedby="b_{{ q.id }}">
-    {% elif q.tipe == "pilih" %}
-      <select id="{{ q.id }}" name="{{ q.id }}" required aria-describedby="b_{{ q.id }}">
-        <option value="">Pilih...</option>
-        {% for nilai, teks in q.opsi %}<option value="{{ nilai }}">{{ teks }}</option>{% endfor %}
-      </select>
-    {% else %}
-      <div class="skala" role="radiogroup" aria-describedby="b_{{ q.id }}">
-        <span class="ujung">{{ q.ujung[0] }}</span>
-        {% for nilai, teks in q.opsi %}
-        <label><input type="radio" name="{{ q.id }}" value="{{ nilai }}" required><span>{{ teks }}</span></label>
-        {% endfor %}
-        <span class="ujung">{{ q.ujung[1] }}</span>
+<!-- Tentang -->
+<section id="tentang" class="section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Tentang skrining ini</h2>
+    <p>Alat bantu prioritas, bukan alat penilai</p>
+  </div>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100"><div class="fitur"><i class="bi bi-clipboard2-pulse"></i><h3>Bukan diagnosis</h3><p>Hasilnya hanya perkiraan untuk membantu konselor menawarkan sesi. Penilaian tetap oleh konselor.</p></div></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200"><div class="fitur"><i class="bi bi-shield-lock"></i><h3>Privasi dijaga</h3><p>Tanpa nama atau NIM. Jawabanmu tidak disimpan; log hanya berisi id acak, waktu, dan kategori.</p></div></div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300"><div class="fitur"><i class="bi bi-hand-thumbs-up"></i><h3>Kamu yang memutuskan</h3><p>Kamu boleh menolak tawaran konseling tanpa konsekuensi akademik.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Kuesioner -->
+<section id="kuesioner" class="contact section light-background">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Kuesioner</h2>
+    <p>Delapan pertanyaan, sekitar dua menit</p>
+  </div>
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-5">
+        <div class="info-box">
+          <h3>Sebelum mengisi</h3>
+          <p>{{ disclaimer }}</p>
+          <div class="info-item">
+            <div class="icon-box"><i class="bi bi-incognito"></i></div>
+            <div class="content"><h4>Anonim</h4><p>Tidak ada nama atau NIM yang diminta.</p></div>
+          </div>
+          <div class="info-item">
+            <div class="icon-box"><i class="bi bi-chat-heart"></i></div>
+            <div class="content"><h4>Kontak layanan konseling</h4><p>{{ kontak }}</p></div>
+          </div>
+          <div class="info-item">
+            <div class="icon-box"><i class="bi bi-info-circle"></i></div>
+            <div class="content"><h4>Data sintetis</h4><p>Model dilatih dari data sintetis untuk keperluan tugas kuliah.</p></div>
+          </div>
+        </div>
       </div>
-    {% endif %}
-  </fieldset>
-  {% endfor %}
+      <div class="col-lg-7">
+        <div class="contact-form">
+          <h3>Isi kuesioner</h3>
+          <p>Jawab sesuai kondisimu belakangan ini. Semua pertanyaan wajib diisi.</p>
+          <form id="form-skrining" novalidate>
+            <div class="row gy-4">
+              {% for q in kuesioner %}
+              <div class="col-12">
+                <label class="butir-tanya" for="{{ q.id }}"><span class="no">{{ loop.index }}</span> {{ q.tanya }}</label>
+                <div class="bantuan" id="b_{{ q.id }}">{{ q.bantuan }}</div>
+                {% if q.tipe == "angka" %}
+                  <input id="{{ q.id }}" name="{{ q.id }}" type="number" class="form-control" inputmode="decimal" step="{{ q.langkah }}"
+                         min="{{ q.min }}" max="{{ q.max }}" required aria-describedby="b_{{ q.id }}">
+                {% elif q.tipe == "pilih" %}
+                  <select id="{{ q.id }}" name="{{ q.id }}" class="form-select" required aria-describedby="b_{{ q.id }}">
+                    <option value="">Pilih...</option>
+                    {% for nilai, teks in q.opsi %}<option value="{{ nilai }}">{{ teks }}</option>{% endfor %}
+                  </select>
+                {% else %}
+                  <div class="skala" role="radiogroup" aria-describedby="b_{{ q.id }}">
+                    <span class="ujung">{{ q.ujung[0] }}</span>
+                    {% for nilai, teks in q.opsi %}
+                    <label><input type="radio" name="{{ q.id }}" value="{{ nilai }}" required><span>{{ teks }}</span></label>
+                    {% endfor %}
+                    <span class="ujung">{{ q.ujung[1] }}</span>
+                  </div>
+                {% endif %}
+              </div>
+              {% endfor %}
+              <div class="col-12">
+                <label class="setuju"><input type="checkbox" id="setuju" required> <span>{{ persetujuan }}</span></label>
+              </div>
+              <div class="col-12 text-center">
+                <p id="galat" class="galat" role="alert"></p>
+                <button type="submit" class="btn">Lihat hasil</button>
+              </div>
+            </div>
+          </form>
 
-  <label class="setuju"><input type="checkbox" id="setuju" required> <span>{{ persetujuan }}</span></label>
-  <button type="submit" class="tombol">Lihat hasil</button>
-</form>
+          <section id="hasil" class="hasil" aria-live="polite" hidden>
+            <h2 id="h-kategori"></h2>
+            <p id="h-pesan"></p>
+            <p id="h-proba" class="proba"></p>
+            <p id="h-disc" class="catatan"></p>
+            <p>Kontak layanan konseling: <strong id="h-kontak"></strong></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<p id="galat" class="galat" role="alert"></p>
-
-<section id="hasil" class="hasil" aria-live="polite" hidden>
-  <h2 id="h-kategori"></h2>
-  <p id="h-pesan"></p>
-  <p id="h-proba" class="proba"></p>
-  <p id="h-disc" class="catatan"></p>
-  <p>Kontak layanan konseling: <strong id="h-kontak"></strong></p>
+<!-- FAQ -->
+<section id="faq" class="faq section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Pertanyaan umum</h2>
+    <p>Hal yang sering ditanyakan sebelum mengisi</p>
+  </div>
+  <div class="container">
+    <div class="faq-container">
+      <div class="faq-item faq-active">
+        <h3>Apakah hasil ini diagnosis?</h3>
+        <div class="faq-content"><p>Bukan. Hasil hanya perkiraan kategori untuk membantu konselor memutuskan siapa yang lebih dulu ditawari sesi. Hanya konselor atau psikolog yang dapat menilai kondisimu.</p></div>
+        <i class="faq-toggle bi bi-chevron-right"></i>
+      </div>
+      <div class="faq-item">
+        <h3>Apakah jawabanku disimpan?</h3>
+        <div class="faq-content"><p>Jawaban kuesioner tidak disimpan. Yang dicatat hanya id acak, waktu, kategori, dan probabilitas kategori tinggi, tanpa nama atau NIM.</p></div>
+        <i class="faq-toggle bi bi-chevron-right"></i>
+      </div>
+      <div class="faq-item">
+        <h3>Bagaimana jika hasilnya "tinggi"?</h3>
+        <div class="faq-content"><p>Kamu akan disarankan mempertimbangkan sesi konseling. Kamu berhak menolak tanpa konsekuensi akademik. Jika kamu merasa perlu bicara dengan seseorang, hubungi kontak layanan konseling di halaman ini.</p></div>
+        <i class="faq-toggle bi bi-chevron-right"></i>
+      </div>
+      <div class="faq-item">
+        <h3>Dari mana model ini belajar?</h3>
+        <div class="faq-content"><p>Dari data sintetis (buatan) untuk keperluan tugas kuliah, bukan data mahasiswa sungguhan.</p></div>
+        <i class="faq-toggle bi bi-chevron-right"></i>
+      </div>
+    </div>
+  </div>
 </section>
 {% endblock %}
 {% block skrip %}<script src="{{ url_for('static', filename='js/form.js') }}"></script>{% endblock %}

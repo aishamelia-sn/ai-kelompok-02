@@ -1,12 +1,17 @@
 {% extends "base.html" %}
 {% block judul %}Daftar Prioritas (Konselor){% endblock %}
+{% block kelas_body %}starter-page-page{% endblock %}
 {% block isi %}
-<h1>Daftar Prioritas Tawaran Konseling</h1>
-<p class="catatan"><strong>{{ catatan }}</strong> Halaman ini hanya untuk konselor berwenang dan bukan diagnosis.</p>
-{% if daftar %}
-<div class="gulir"><table class="tabel">
-  <thead><tr><th>No</th><th>ID responden (acak)</th><th>Waktu (UTC)</th><th>Probabilitas tinggi</th></tr></thead>
-  <tbody>{% for r in daftar %}<tr><td>{{ loop.index }}</td><td>{{ r.id_responden }}</td><td>{{ r.waktu }}</td><td>{{ '%.0f'|format(r.p_tinggi*100) }}%</td></tr>{% endfor %}</tbody>
-</table></div>
-{% else %}<p>Belum ada responden berkategori tinggi.</p>{% endif %}
+<section class="section light-background" style="padding-top:110px;min-height:70vh">
+  <div class="container">
+    <div class="section-title" style="padding-bottom:30px"><h2>Daftar Prioritas Tawaran Konseling</h2>
+      <p><strong>{{ catatan }}</strong> Halaman ini hanya untuk konselor berwenang dan bukan diagnosis.</p></div>
+    {% if daftar %}
+    <div class="gulir"><table class="tabel">
+      <thead><tr><th>No</th><th>ID responden (acak)</th><th>Waktu (UTC)</th><th>Probabilitas tinggi</th></tr></thead>
+      <tbody>{% for r in daftar %}<tr><td>{{ loop.index }}</td><td>{{ r.id_responden }}</td><td>{{ r.waktu }}</td><td>{{ '%.0f'|format(r.p_tinggi*100) }}%</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p>Belum ada responden berkategori tinggi.</p>{% endif %}
+  </div>
+</section>
 {% endblock %}

@@ -146,3 +146,15 @@ def test_halaman_statis_tersedia(klien):
     c, _ = klien
     assert c.get("/static/css/style.css").status_code == 200
     assert c.get("/static/js/form.js").status_code == 200
+
+
+def test_muat_env_membaca_file_dengan_spasi_dan_kutip(tmp_path, monkeypatch):
+    from app.config import muat_env
+    monkeypatch.delenv("KONTAK_KONSELING", raising=False)
+    monkeypatch.delenv("KONSELOR_TOKEN", raising=False)
+    f = tmp_path / ".env"
+    f.write_text('KONSELOR_TOKEN = abc123\nKONTAK_KONSELING = "BK UNP, 0811"\n# komentar\n', encoding="utf-8")
+    muat_env(f)
+    import os
+    assert os.environ["KONSELOR_TOKEN"] == "abc123"
+    assert os.environ["KONTAK_KONSELING"] == "BK UNP, 0811"

@@ -19,7 +19,7 @@ ai-kelompok-02/
 │   └── static/               # css/style.css, js/form.js (kirim form ke /screening), assets/
 ├── src/buat_model_awal.py    # model sementara; ditimpa model final Model Engineer
 ├── models/                   # model_stres.joblib, config.json (ambang_tinggi)
-├── tests/test_app.py         # 17 tes
+├── tests/test_app.py         # 18 tes
 ├── docs/logbook.md           # template logbook harian
 └── .github/                  # template issue (kartu tugas) dan pull request
 ```
@@ -31,7 +31,7 @@ ai-kelompok-02/
 3. `python src/buat_model_awal.py`
 4. `python run.py` lalu buka http://localhost:5000
 5. Halaman konselor: http://localhost:5000/prioritas?token=<KONSELOR_TOKEN> (tambah `&format=json` untuk JSON)
-6. Uji: `python -m pytest tests -v` (17 tes)
+6. Uji: `python -m pytest tests -v` (18 tes)
 
 ## Catatan `.env`
 Aplikasi ini **tidak memakai API key apa pun**. `.env` hanya berisi `KONSELOR_TOKEN` (kata sandi buatan sendiri untuk halaman konselor),
@@ -40,6 +40,13 @@ Aplikasi ini **tidak memakai API key apa pun**. `.env` hanya berisi `KONSELOR_TO
 ## Mengganti tampilan dengan template
 Ambil hanya CSS/gambar template ke `app/static/`, lalu ubah `base.html` (kerangka) dan `index.html`. Pertahankan atribut `name` pada input,
 teks persetujuan, disclaimer, dan kontak konseling. Cantumkan sumber dan lisensi template di bagian ini.
+
+## Sumber tampilan dan lisensi
+Tampilan memakai tema **Style** dari BootstrapMade (https://bootstrapmade.com/style-bootstrap-portfolio-template/),
+lisensi: https://bootstrapmade.com/license/. Aset tema ada di `app/static/tema/`; tautan kredit di footer (`base.html`) harus tetap ada.
+Foto contoh dan font Google bawaan tema tidak dipakai (ilustrasi memakai ikon, font memakai font sistem), sehingga aplikasi tidak menghubungi pihak luar.
+Halaman beranda (`index.html`) memetakan bagian template: Hero, Tentang, Kontak -> Kuesioner (kartu info biru + form), dan FAQ.
+Warna utama diubah di `app/static/tema/css/main.css` (variabel `--accent-color`); tambahan khusus aplikasi di `app/static/css/style.css`.
 
 ## Endpoint
 | Metode | Rute | Fungsi |
@@ -70,4 +77,4 @@ Jalankan berurutan dari akar repo (semua angka laporan berasal dari `reports/`):
 2. `python src/eksperimen.py` → `reports/hasil_cv.csv`, confusion matrix CV (L4)
 3. `python src/perbaikan.py` → `reports/tabel_sebelum_sesudah.csv`, `models/model_stres.joblib`, `models/config.json` (ambang) (L5)
 4. `python src/evaluasi_akhir.py` → `reports/hasil_akhir.json`, audit jenis kelamin, `reports/model_card.md` (data uji dipakai SEKALI)
-Tes: `python -m pytest tests -v` (17 tes).
+Tes: `python -m pytest tests -v` (18 tes).
