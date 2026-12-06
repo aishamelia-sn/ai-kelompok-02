@@ -1,0 +1,5 @@
+model,macro_f1_latih,macro_f1,selisih_latih_val
+Baseline,0.197,0.197,0.0
+LogReg,0.723,0.709,0.014
+RandomForest,0.947,0.66,0.287
+MLP,0.81,0.694,0.116

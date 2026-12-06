@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}Skrining Prioritas Konseling{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="situs">
+    <div class="wadah">
+      <a class="merek" href="{{ url_for('pages.beranda') }}">Skrining Prioritas Konseling</a>
+      <span class="sub">Program Studi Informatika, UNP (prototipe akademik)</span>
+    </div>
+  </header>
+  <main class="wadah">
+    {% block isi %}{% endblock %}
+  </main>
+  <footer class="situs">
+    <div class="wadah">
+      Prototipe tugas kuliah dengan data sintetis. Hasil bukan diagnosis dan tidak menggantikan penilaian konselor.
+    </div>
+  </footer>
+  {% block skrip %}{% endblock %}
+</body>
+</html>

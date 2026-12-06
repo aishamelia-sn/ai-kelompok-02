@@ -1,0 +1,5 @@
+tahap,macro_f1,recall_tinggi,tinggi_ke_rendah,tinggi_ke_sedang
+0. LogReg tanpa class weight,0.698,0.626,1,45
+1. + class weight balanced,0.71,0.789,1,25
+2. + GridSearchCV (C=1),0.71,0.789,1,25
+3. + aturan prioritas (ambang 0.35),0.681,0.878,1,14

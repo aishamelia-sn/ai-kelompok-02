@@ -1,0 +1,62 @@
+{
+  "n_uji": 160,
+  "ambang": 0.35,
+  "macro_f1": 0.702,
+  "recall_tinggi": 0.871,
+  "macro_f1_baseline": 0.197,
+  "recall_tinggi_baseline": 0.0,
+  "n_tinggi": 31,
+  "tinggi_ke_rendah": 0,
+  "tinggi_ke_sedang": 4,
+  "tinggi_benar": 27,
+  "cm": [
+    [
+      55,
+      11,
+      1
+    ],
+    [
+      11,
+      32,
+      19
+    ],
+    [
+      0,
+      4,
+      27
+    ]
+  ],
+  "pasangan_tertukar": {
+    "sedang->tinggi": 19,
+    "rendah->sedang": 11,
+    "sedang->rendah": 11,
+    "tinggi->sedang": 4,
+    "rendah->tinggi": 1,
+    "tinggi->rendah": 0
+  },
+  "audit_jk": [
+    {
+      "kelompok": "L",
+      "n": 90,
+      "n_tinggi": 19,
+      "recall_tinggi": 0.895,
+      "tinggi_ke_rendah": 0,
+      "selection_rate_tinggi": 0.356,
+      "macro_f1": 0.651
+    },
+    {
+      "kelompok": "P",
+      "n": 70,
+      "n_tinggi": 12,
+      "recall_tinggi": 0.833,
+      "tinggi_ke_rendah": 0,
+      "selection_rate_tinggi": 0.214,
+      "macro_f1": 0.77
+    }
+  ],
+  "eod_recall_tinggi_P_minus_L": -0.062,
+  "k_anonymity": {
+    "mentah_jk_semester_sks": 1,
+    "dengan_rentang_sks": 7
+  }
+}

@@ -1,0 +1,40 @@
+/* Semua warna diatur di sini. Bila memakai template dari situs lain, ganti variabel ini dan struktur base.html. */
+:root{
+  --latar:#f6f3ee; --kartu:#ffffff; --teks:#23303a; --redup:#5d6b75; --garis:#d9d3c9;
+  --aksen:#1f6f78; --aksen-tua:#17565d; --bahaya:#a63a2b; --tinggi:#a63a2b; --sedang:#b0741a; --rendah:#2d7a4a;
+}
+@media (prefers-color-scheme: dark){
+  :root{--latar:#171d21; --kartu:#1f272d; --teks:#e6ecef; --redup:#9fb0ba; --garis:#33414a; --aksen:#4fb3bd; --aksen-tua:#6cc6cf;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--latar);color:var(--teks);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wadah{max-width:680px;margin:0 auto;padding:0 16px}
+.situs{border-bottom:1px solid var(--garis);padding:14px 0;background:var(--kartu)}
+.situs.footer,footer.situs{border-top:1px solid var(--garis);border-bottom:0;margin-top:40px;color:var(--redup);font-size:.875rem}
+.merek{font-weight:700;color:var(--aksen);text-decoration:none;font-size:1.05rem}
+.sub{display:block;color:var(--redup);font-size:.8rem}
+h1{font-size:1.6rem;line-height:1.25;margin:28px 0 8px}
+h2{margin:0 0 6px}
+.catatan{background:color-mix(in srgb,var(--aksen) 10%,var(--kartu));border-left:4px solid var(--aksen);padding:10px 14px;border-radius:4px}
+.butir{background:var(--kartu);border:1px solid var(--garis);border-radius:10px;padding:14px 16px;margin:14px 0}
+legend{font-weight:600;padding:0;float:left;width:100%;margin-bottom:2px}
+.bantuan{clear:both}
+.no{display:inline-block;min-width:1.6em;color:var(--aksen)}
+.bantuan{margin:2px 0 10px;color:var(--redup);font-size:.875rem}
+input[type=number],select{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--garis);border-radius:8px;background:var(--kartu);color:var(--teks)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+.skala{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.skala label{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-width:44px;min-height:44px;justify-content:center}
+.ujung{font-size:.8rem;color:var(--redup);width:100%}
+.setuju{display:flex;gap:10px;align-items:flex-start;margin:20px 0 6px;font-size:.9rem}
+.setuju input{margin-top:5px}
+.tombol{background:var(--aksen);color:#fff;border:0;border-radius:8px;padding:12px 24px;font-size:1rem;font-weight:600;cursor:pointer}
+.tombol:hover{background:var(--aksen-tua)}
+.galat{color:var(--bahaya);font-weight:600;min-height:1.4em}
+.hasil{background:var(--kartu);border:2px solid var(--garis);border-radius:10px;padding:16px 18px;margin-top:18px}
+.hasil.tinggi{border-color:var(--tinggi)} .hasil.sedang{border-color:var(--sedang)} .hasil.rendah{border-color:var(--rendah)}
+.proba{color:var(--redup)}
+.gulir{overflow-x:auto}
+.tabel{border-collapse:collapse;width:100%;background:var(--kartu)}
+.tabel th,.tabel td{border:1px solid var(--garis);padding:8px 10px;text-align:left}
+.tabel th{background:color-mix(in srgb,var(--aksen) 12%,var(--kartu))}

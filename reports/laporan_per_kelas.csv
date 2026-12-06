@@ -1,0 +1,7 @@
+,precision,recall,f1-score,support
+rendah,0.833,0.821,0.827,67.0
+sedang,0.681,0.516,0.587,62.0
+tinggi,0.574,0.871,0.692,31.0
+accuracy,0.712,0.712,0.712,0.712
+macro avg,0.696,0.736,0.702,160.0
+weighted avg,0.724,0.712,0.708,160.0

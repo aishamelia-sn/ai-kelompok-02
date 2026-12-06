@@ -1,0 +1,5 @@
+{
+  "ambang_tinggi": 0.35,
+  "C": 1,
+  "dipilih_dari": "5-fold CV pada data latih"
+}

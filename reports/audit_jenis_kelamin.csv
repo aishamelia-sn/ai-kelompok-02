@@ -1,0 +1,3 @@
+kelompok,n,n_tinggi,recall_tinggi,tinggi_ke_rendah,selection_rate_tinggi,macro_f1
+L,90,19,0.895,0,0.356,0.651
+P,70,12,0.833,0,0.214,0.77

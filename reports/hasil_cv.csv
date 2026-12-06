@@ -1,0 +1,5 @@
+model,macro_f1,macro_f1_std,recall_tinggi,precision_tinggi,macro_f1_latih
+Baseline,0.197,0.001,0.0,0.0,0.197
+LogReg,0.709,0.041,0.789,0.659,0.723
+RandomForest,0.66,0.015,0.691,0.63,0.947
+MLP,0.694,0.04,0.675,0.689,0.81

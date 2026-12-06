@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block isi %}
+<section class="intro">
+  <h1>Seberapa berat bebanmu belakangan ini?</h1>
+  <p>Isi delapan pertanyaan singkat. Hasilnya membantu konselor menentukan siapa yang lebih dulu ditawari sesi konseling.</p>
+  <p class="catatan"><strong>Ini bukan tes psikologi dan bukan diagnosis.</strong> {{ disclaimer }}</p>
+</section>
+
+<form id="form-skrining" novalidate>
+  {% for q in kuesioner %}
+  <fieldset class="butir">
+    <legend><span class="no">{{ loop.index }}</span> {{ q.tanya }}</legend>
+    <p class="bantuan" id="b_{{ q.id }}">{{ q.bantuan }}</p>
+    {% if q.tipe == "angka" %}
+      <input id="{{ q.id }}" name="{{ q.id }}" type="number" inputmode="decimal" step="{{ q.langkah }}"
+             min="{{ q.min }}" max="{{ q.max }}" required aria-describedby="b_{{ q.id }}">
+    {% elif q.tipe == "pilih" %}
+      <select id="{{ q.id }}" name="{{ q.id }}" required aria-describedby="b_{{ q.id }}">
+        <option value="">Pilih...</option>
+        {% for nilai, teks in q.opsi %}<option value="{{ nilai }}">{{ teks }}</option>{% endfor %}
+      </select>
+    {% else %}
+      <div class="skala" role="radiogroup" aria-describedby="b_{{ q.id }}">
+        <span class="ujung">{{ q.ujung[0] }}</span>
+        {% for nilai, teks in q.opsi %}
+        <label><input type="radio" name="{{ q.id }}" value="{{ nilai }}" required><span>{{ teks }}</span></label>
+        {% endfor %}
+        <span class="ujung">{{ q.ujung[1] }}</span>
+      </div>
+    {% endif %}
+  </fieldset>
+  {% endfor %}
+
+  <label class="setuju"><input type="checkbox" id="setuju" required> <span>{{ persetujuan }}</span></label>
+  <button type="submit" class="tombol">Lihat hasil</button>
+</form>
+
+<p id="galat" class="galat" role="alert"></p>
+
+<section id="hasil" class="hasil" aria-live="polite" hidden>
+  <h2 id="h-kategori"></h2>
+  <p id="h-pesan"></p>
+  <p id="h-proba" class="proba"></p>
+  <p id="h-disc" class="catatan"></p>
+  <p>Kontak layanan konseling: <strong id="h-kontak"></strong></p>
+</section>
+{% endblock %}
+{% block skrip %}<script src="{{ url_for('static', filename='js/form.js') }}"></script>{% endblock %}
