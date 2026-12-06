@@ -24,22 +24,6 @@ ai-kelompok-02/
 └── .github/                  # template issue (kartu tugas) dan pull request
 ```
 
-## Cara menjalankan
-1. `pip install -r requirements.txt`
-2. Salin `.env.example` menjadi `.env`, isi `KONSELOR_TOKEN` dan `KONTAK_KONSELING`.
-   Tanpa `.env`, set lewat terminal, contoh PowerShell: `$env:KONSELOR_TOKEN="rahasia123"`
-3. `python src/buat_model_awal.py`
-4. `python run.py` lalu buka http://localhost:5000
-5. Halaman konselor: http://localhost:5000/prioritas?token=<KONSELOR_TOKEN> (tambah `&format=json` untuk JSON)
-6. Uji: `python -m pytest tests -v` (18 tes)
-
-## Catatan `.env`
-Aplikasi ini **tidak memakai API key apa pun**. `.env` hanya berisi `KONSELOR_TOKEN` (kata sandi buatan sendiri untuk halaman konselor),
-`KONTAK_KONSELING` (kontak resmi Unit Layanan Konseling kampus) dan `DB_PATH`. File `.env` tidak boleh di-commit.
-
-## Mengganti tampilan dengan template
-Ambil hanya CSS/gambar template ke `app/static/`, lalu ubah `base.html` (kerangka) dan `index.html`. Pertahankan atribut `name` pada input,
-teks persetujuan, disclaimer, dan kontak konseling. Cantumkan sumber dan lisensi template di bagian ini.
 
 ## Sumber tampilan dan lisensi
 Tampilan memakai tema **Style** dari BootstrapMade (https://bootstrapmade.com/style-bootstrap-portfolio-template/),
