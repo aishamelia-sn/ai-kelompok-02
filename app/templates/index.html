@@ -67,7 +67,7 @@
           </div>
           <div class="info-item">
             <div class="icon-box"><i class="bi bi-chat-heart"></i></div>
-            <div class="content"><h4>Kontak layanan konseling</h4><p>{{ kontak }}</p></div>
+            <div class="content"><h4>Kontak layanan konseling</h4><p>{{ kontak | replace('\\n', '<br>') | safe}}</p></div>
           </div>
           <div class="info-item">
             <div class="icon-box"><i class="bi bi-info-circle"></i></div>

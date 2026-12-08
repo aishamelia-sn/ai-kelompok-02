@@ -34,7 +34,7 @@ form.addEventListener("submit", async (e) => {
     cat.textContent = j.catatan || "";
     cat.hidden = !j.catatan;
     document.getElementById("h-disc").textContent = j.disclaimer;
-    document.getElementById("h-kontak").textContent = j.kontak_konseling;
+    document.getElementById("h-kontak").innerHTML = "<br>" + j.kontak_konseling.replace(/\\n/g, "<br>");
     hasil.hidden = false;
     hasil.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (err) {
