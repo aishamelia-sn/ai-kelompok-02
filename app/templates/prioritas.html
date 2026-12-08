@@ -2,16 +2,41 @@
 {% block judul %}Daftar Prioritas (Konselor){% endblock %}
 {% block kelas_body %}starter-page-page{% endblock %}
 {% block isi %}
-<section class="section light-background" style="padding-top:110px;min-height:70vh">
+<section class="konselor">
   <div class="container">
-    <div class="section-title" style="padding-bottom:30px"><h2>Daftar Prioritas Tawaran Konseling</h2>
-      <p><strong>{{ catatan }}</strong> Halaman ini hanya untuk konselor berwenang dan bukan diagnosis.</p></div>
-    {% if daftar %}
-    <div class="gulir"><table class="tabel">
-      <thead><tr><th>No</th><th>ID responden (acak)</th><th>Waktu (UTC)</th><th>Probabilitas tinggi</th></tr></thead>
-      <tbody>{% for r in daftar %}<tr><td>{{ loop.index }}</td><td>{{ r.id_responden }}</td><td>{{ r.waktu }}</td><td>{{ '%.0f'|format(r.p_tinggi*100) }}%</td></tr>{% endfor %}</tbody>
-    </table></div>
-    {% else %}<p>Belum ada responden berkategori tinggi.</p>{% endif %}
+    <div class="kop">
+      <span class="label-k"><i class="bi bi-shield-lock"></i> Khusus konselor</span>
+      <h1>Daftar prioritas tawaran konseling</h1>
+      <p>Urutan ini membantu konselor menentukan siapa yang lebih dulu ditawari sesi. Bukan diagnosis.</p>
+    </div>
+
+    <div class="row g-3 ringkas">
+      <div class="col-md-4"><div class="stat"><span class="angka">{{ daftar|length }}</span><span class="ket">Responden berkategori tinggi</span></div></div>
+      <div class="col-md-4"><div class="stat"><span class="angka">{% if daftar %}{{ '%.0f'|format(daftar[0].p_tinggi*100) }}%{% else %}–{% endif %}</span><span class="ket">Probabilitas tinggi tertinggi</span></div></div>
+      <div class="col-md-4"><div class="stat"><span class="angka kecil">{% if daftar %}{{ (daftar|map(attribute='waktu')|max)|wib }}{% else %}–{% endif %}</span><span class="ket">Masukan terbaru</span></div></div>
+    </div>
+
+    <div class="kartu-tabel">
+      {% if daftar %}
+      <div class="gulir"><table class="tabel-k">
+        <thead><tr><th>#</th><th>ID responden (acak)</th><th>Masuk</th><th>Probabilitas tinggi</th></tr></thead>
+        <tbody>
+        {% for r in daftar %}
+          <tr>
+            <td><span class="urut">{{ loop.index }}</span></td>
+            <td class="kode">{{ r.id_responden }}</td>
+            <td>{{ r.waktu|wib }}</td>
+            <td><div class="pcell"><div class="bar" role="img" aria-label="{{ '%.0f'|format(r.p_tinggi*100) }} persen"><span style="width: {{ '%.0f'|format(r.p_tinggi*100) }}%"></span></div><span class="persen">{{ '%.0f'|format(r.p_tinggi*100) }}%</span></div></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+      {% else %}
+      <div class="kosong"><i class="bi bi-inbox"></i><p>Belum ada responden berkategori tinggi.</p></div>
+      {% endif %}
+    </div>
+
+    <p class="catatan-k"><i class="bi bi-info-circle"></i> {{ catatan }} Daftar hanya berisi kode acak dan waktu, tanpa nama atau NIM.</p>
   </div>
 </section>
 {% endblock %}

@@ -30,8 +30,15 @@ KUESIONER = [
      "opsi": [(1, "1"), (2, "2"), (3, "3"), (4, "4"), (5, "5")], "ujung": ("Tidak terdukung", "Sangat terdukung")},
     {"id": "ipk", "tipe": "angka", "min": 0, "max": 4, "nama": "IPK", "langkah": 0.01,
      "tanya": "Berapa IPK terakhirmu?",
-     "bantuan": "Isi dengan titik atau koma desimal, skala 0 sampai 4, misalnya 3,25."},
+     "bantuan": "Isi dengan titik atau koma desimal, skala 0 sampai 4, misalnya 3,25. "
+                "Mahasiswa semester 1 yang belum punya IPK boleh mengosongkannya.",
+     "boleh_kosong_semester": 1},
 ]
+
+# Nilai pengganti IPK untuk semester 1 yang belum punya IPK: median IPK data latih (data/kuesioner_stres.csv).
+IPK_PENGGANTI = 3.22
+CATATAN_IPK = ("IPK tidak diisi, jadi perkiraan memakai nilai tengah IPK data latih (3,22). "
+               "Hasil ini kurang akurat dibanding bila IPK diisi.")
 
 RENTANG = {k["id"]: (k["min"], k["max"], k["nama"]) for k in KUESIONER}
 

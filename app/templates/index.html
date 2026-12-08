@@ -87,7 +87,7 @@
                 <div class="bantuan" id="b_{{ q.id }}">{{ q.bantuan }}</div>
                 {% if q.tipe == "angka" %}
                   <input id="{{ q.id }}" name="{{ q.id }}" type="number" class="form-control" inputmode="decimal" step="{{ q.langkah }}"
-                         min="{{ q.min }}" max="{{ q.max }}" required aria-describedby="b_{{ q.id }}">
+                         min="{{ q.min }}" max="{{ q.max }}" {% if not q.boleh_kosong_semester %}required{% endif %} aria-describedby="b_{{ q.id }}">
                 {% elif q.tipe == "pilih" %}
                   <select id="{{ q.id }}" name="{{ q.id }}" class="form-select" required aria-describedby="b_{{ q.id }}">
                     <option value="">Pilih...</option>
@@ -118,6 +118,7 @@
             <h2 id="h-kategori"></h2>
             <p id="h-pesan"></p>
             <p id="h-proba" class="proba"></p>
+            <p id="h-catatan" class="catatan" hidden></p>
             <p id="h-disc" class="catatan"></p>
             <p>Kontak layanan konseling: <strong id="h-kontak"></strong></p>
           </section>

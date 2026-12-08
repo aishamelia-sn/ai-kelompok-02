@@ -5,7 +5,7 @@ import joblib
 import pandas as pd
 from flask import current_app
 
-from .kuesioner import RENTANG  # noqa: E402  (satu sumber dengan form)
+from .kuesioner import IPK_PENGGANTI, RENTANG  # noqa: E402  (satu sumber dengan form)
 
 DISCLAIMER = ("Hasil ini BUKAN diagnosis. Ini hanya perkiraan untuk membantu konselor menawarkan "
               "sesi konseling, dan kamu berhak menolak tanpa konsekuensi akademik.")
@@ -20,13 +20,17 @@ PESAN = {
 
 
 def validasi(data):
-    """Return (nilai_dict, pesan_galat). Semua field wajib; angka dalam rentang."""
+    """Return (nilai_dict, pesan_galat). Semua field wajib (IPK boleh kosong hanya untuk semester 1); angka dalam rentang."""
     if not isinstance(data, dict):
         return None, "Isi permintaan harus berupa objek JSON atau formulir."
     nilai, kosong, luar = {}, [], []
     for f, (lo, hi, nama) in RENTANG.items():
         mentah = data.get(f)
         if mentah is None or str(mentah).strip() == "":
+            if f == "ipk" and nilai.get("semester") == 1:
+                nilai[f] = IPK_PENGGANTI          # semester 1 belum punya IPK: pakai nilai tengah data latih
+                nilai["_ipk_diganti"] = True
+                continue
             kosong.append(nama)
             continue
         try:

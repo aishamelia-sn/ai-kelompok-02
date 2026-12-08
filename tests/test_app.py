@@ -158,3 +158,38 @@ def test_muat_env_membaca_file_dengan_spasi_dan_kutip(tmp_path, monkeypatch):
     import os
     assert os.environ["KONSELOR_TOKEN"] == "abc123"
     assert os.environ["KONTAK_KONSELING"] == "BK UNP, 0811"
+
+
+# ---- IPK boleh kosong hanya untuk semester 1 (opsi B) ----
+def test_semester1_tanpa_ipk_diterima_dengan_catatan(klien):
+    c, _ = klien
+    r = c.post("/screening", json={**RENDAH, "semester": 1, "ipk": ""})
+    j = r.get_json()
+    assert r.status_code == 200 and "catatan" in j and "kurang akurat" in j["catatan"]
+    assert "ipk" not in j and "BUKAN diagnosis" in j["disclaimer"]
+
+
+def test_semester1_dengan_ipk_tidak_ada_catatan(klien):
+    c, _ = klien
+    j = c.post("/screening", json={**RENDAH, "semester": 1, "ipk": 3.4}).get_json()
+    assert "catatan" not in j
+
+
+def test_semester_lain_tanpa_ipk_ditolak(klien):
+    c, _ = klien
+    for sem in (2, 5, 8):
+        d = {**RENDAH, "semester": sem}; d.pop("ipk")
+        r = c.post("/screening", json=d)
+        assert r.status_code == 400 and "IPK" in r.get_json()["error"]
+
+
+# ---- Tes nilai batas: tepat di batas diterima, sedikit di luar ditolak ----
+@pytest.mark.parametrize("fitur", sorted(RENDAH))
+def test_nilai_batas_rentang(klien, fitur):
+    from app.services.kuesioner import RENTANG
+    c, _ = klien
+    lo, hi, _ = RENTANG[fitur]
+    assert c.post("/screening", json={**RENDAH, fitur: lo}).status_code == 200
+    assert c.post("/screening", json={**RENDAH, fitur: hi}).status_code == 200
+    assert c.post("/screening", json={**RENDAH, fitur: lo - 0.01}).status_code == 400
+    assert c.post("/screening", json={**RENDAH, fitur: hi + 0.01}).status_code == 400

@@ -29,3 +29,48 @@
 .tabel{border-collapse:collapse;width:100%;background:var(--surface-color)}
 .tabel th,.tabel td{border:1px solid var(--garis);padding:8px 10px;text-align:left}
 .tabel th{background:color-mix(in srgb,var(--accent-color) 12%,var(--surface-color))}
+
+/* ---- Tata letak umum: footer selalu di dasar halaman ---- */
+body{min-height:100vh;display:flex;flex-direction:column}
+body>main{flex:1}
+
+/* ---- Halaman konselor ---- */
+.konselor{padding:110px 0 56px;background:var(--background-color)}
+.konselor .container{max-width:1000px}
+.kop{margin-bottom:28px}
+.label-k{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--accent-color);background:color-mix(in srgb,var(--accent-color) 10%,#fff);padding:5px 12px;border-radius:999px}
+.kop h1{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:700;margin:14px 0 8px;color:var(--heading-color);line-height:1.2}
+.kop p{margin:0;color:color-mix(in srgb,var(--default-color),transparent 20%);max-width:60ch}
+.ringkas{margin-bottom:22px}
+.stat{background:#fff;border-radius:14px;padding:18px 20px;height:100%;display:flex;flex-direction:column;gap:4px;
+  box-shadow:0 6px 24px color-mix(in srgb,var(--default-color),transparent 92%)}
+.stat .angka{font-size:2rem;font-weight:700;color:var(--accent-color);line-height:1.1}
+.stat .angka.kecil{font-size:1.15rem;line-height:1.7}
+.stat .ket{font-size:.85rem;color:color-mix(in srgb,var(--default-color),transparent 25%)}
+.kartu-tabel{background:#fff;border-radius:14px;box-shadow:0 6px 24px color-mix(in srgb,var(--default-color),transparent 92%);overflow:hidden}
+.tabel-k{width:100%;border-collapse:collapse}
+.tabel-k th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:14px 18px;
+  color:color-mix(in srgb,var(--default-color),transparent 25%);background:#f3f7fc;border-bottom:1px solid var(--garis)}
+.tabel-k td{padding:14px 18px;border-bottom:1px solid #edf1f7;vertical-align:middle}
+.tabel-k tr:last-child td{border-bottom:0}
+.tabel-k tbody tr:hover{background:#f8fbff}
+.urut{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-weight:700;font-size:.85rem;
+  color:var(--accent-color);background:color-mix(in srgb,var(--accent-color) 12%,#fff)}
+.kode{font-family:ui-monospace,Consolas,monospace;letter-spacing:.02em}
+.pcell{display:flex;align-items:center;gap:10px}
+.bar{display:block;width:180px;max-width:100%;height:8px;border-radius:999px;background:#e6edf5;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--tinggi);border-radius:999px}
+.persen{font-weight:600;color:var(--heading-color)}
+.kosong{text-align:center;padding:48px 20px;color:color-mix(in srgb,var(--default-color),transparent 25%)}
+.kosong i{font-size:2.2rem;color:var(--accent-color)}
+.catatan-k{margin:18px 0 0;font-size:.88rem;color:color-mix(in srgb,var(--default-color),transparent 20%)}
+.catatan-k i{color:var(--accent-color);margin-right:4px}
+
+@media (max-width:576px){
+  .tabel-k th,.tabel-k td{padding:10px 8px;font-size:.85rem}
+  .tabel-k th:nth-child(1),.tabel-k td:nth-child(1){padding-left:10px;padding-right:2px}
+  .pcell{flex-direction:column-reverse;align-items:flex-start;gap:4px}
+  .bar{width:90px}
+  .urut{width:26px;height:26px}
+}

@@ -19,11 +19,14 @@ ai-kelompok-02/
 │   └── static/               # css/style.css, js/form.js (kirim form ke /screening), assets/
 ├── src/buat_model_awal.py    # model sementara; ditimpa model final Model Engineer
 ├── models/                   # model_stres.joblib, config.json (ambang_tinggi)
-├── tests/test_app.py         # 18 tes
+├── tests/test_app.py         # 29 tes
 ├── docs/logbook.md           # template logbook harian
 └── .github/                  # template issue (kartu tugas) dan pull request
 ```
 
+## Mengganti tampilan dengan template
+Ambil hanya CSS/gambar template ke `app/static/`, lalu ubah `base.html` (kerangka) dan `index.html`. Pertahankan atribut `name` pada input,
+teks persetujuan, disclaimer, dan kontak konseling. Cantumkan sumber dan lisensi template di bagian ini.
 
 ## Sumber tampilan dan lisensi
 Tampilan memakai tema **Style** dari BootstrapMade (https://bootstrapmade.com/style-bootstrap-portfolio-template/),
@@ -31,6 +34,10 @@ lisensi: https://bootstrapmade.com/license/. Aset tema ada di `app/static/tema/`
 Foto contoh dan font Google bawaan tema tidak dipakai (ilustrasi memakai ikon, font memakai font sistem), sehingga aplikasi tidak menghubungi pihak luar.
 Halaman beranda (`index.html`) memetakan bagian template: Hero, Tentang, Kontak -> Kuesioner (kartu info biru + form), dan FAQ.
 Warna utama diubah di `app/static/tema/css/main.css` (variabel `--accent-color`); tambahan khusus aplikasi di `app/static/css/style.css`.
+
+## Keputusan: IPK mahasiswa semester 1
+IPK boleh dikosongkan hanya bila semester = 1. Aplikasi lalu memakai median IPK data latih (3,22) dan menampilkan catatan
+"hasil kurang akurat". Untuk semester lain IPK wajib (HTTP 400 bila kosong). Keputusan ini perlu dikonfirmasi Data Engineer dan Ketua.
 
 ## Endpoint
 | Metode | Rute | Fungsi |
@@ -61,4 +68,4 @@ Jalankan berurutan dari akar repo (semua angka laporan berasal dari `reports/`):
 2. `python src/eksperimen.py` → `reports/hasil_cv.csv`, confusion matrix CV (L4)
 3. `python src/perbaikan.py` → `reports/tabel_sebelum_sesudah.csv`, `models/model_stres.joblib`, `models/config.json` (ambang) (L5)
 4. `python src/evaluasi_akhir.py` → `reports/hasil_akhir.json`, audit jenis kelamin, `reports/model_card.md` (data uji dipakai SEKALI)
-Tes: `python -m pytest tests -v` (18 tes).
+Tes: `python -m pytest tests -v` (29 tes).
