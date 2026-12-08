@@ -4,10 +4,11 @@ Definisi tiap pertanyaan harus selaras dengan kamus data dari Data Engineer (dat
 
 # tipe: "angka" | "pilih" | "skala"
 KUESIONER = [
-    {"id": "semester", "tipe": "pilih", "min": 1, "max": 8, "nama": "semester",
+    {"id": "semester", "tipe": "pilih", "min": 1, "max": 9, "nama": "semester",
      "tanya": "Sekarang kamu berada di semester berapa?",
-     "bantuan": "Pilih semester yang sedang berjalan.",
-     "opsi": [(i, f"Semester {i}") for i in range(1, 9)]},
+     "bantuan": "Pilih semester yang sedang berjalan. Pilih \"9 atau lebih\" bila kamu sudah melewati semester 8 "
+                "(misalnya masih mengerjakan skripsi atau tugas akhir).",
+     "opsi": [(i, f"Semester {i}") for i in range(1, 9)] + [(9, "Semester 9 atau lebih")]},
     {"id": "beban_sks", "tipe": "angka", "min": 12, "max": 24, "nama": "beban SKS", "langkah": 1,
      "tanya": "Berapa total SKS yang kamu ambil semester ini?",
      "bantuan": "Isi angka 12 sampai 24."},
@@ -39,6 +40,9 @@ KUESIONER = [
 IPK_PENGGANTI = 3.22
 CATATAN_IPK = ("IPK tidak diisi, jadi perkiraan memakai nilai tengah IPK data latih (3,22). "
                "Hasil ini kurang akurat dibanding bila IPK diisi.")
+
+# Model dilatih pada semester 1-8, jadi "9 atau lebih" dihitung sebagai 8 saat prediksi (tidak mengekstrapolasi).
+SEMESTER_MAKS_MODEL = 8
 
 RENTANG = {k["id"]: (k["min"], k["max"], k["nama"]) for k in KUESIONER}
 

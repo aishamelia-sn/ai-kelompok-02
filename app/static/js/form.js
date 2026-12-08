@@ -1,5 +1,9 @@
 // Mengirim jawaban ke POST /screening dan menampilkan hasilnya. Tidak ada data yang disimpan di browser.
 const form = document.getElementById("form-skrining");
+// Cegah nilai kolom angka berubah tanpa sengaja saat halaman di-scroll dengan mouse/touchpad
+form.querySelectorAll("input[type=number]").forEach((el) => {
+  el.addEventListener("wheel", () => { if (document.activeElement === el) el.blur(); }, { passive: true });
+});
 const galat = document.getElementById("galat");
 const hasil = document.getElementById("hasil");
 

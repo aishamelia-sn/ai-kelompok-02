@@ -193,3 +193,12 @@ def test_nilai_batas_rentang(klien, fitur):
     assert c.post("/screening", json={**RENDAH, fitur: hi}).status_code == 200
     assert c.post("/screening", json={**RENDAH, fitur: lo - 0.01}).status_code == 400
     assert c.post("/screening", json={**RENDAH, fitur: hi + 0.01}).status_code == 400
+
+
+# ---- Semester 9 atau lebih (skripsi/TA): diterima, dihitung sebagai semester 8 oleh model ----
+def test_semester_9_atau_lebih_sama_dengan_semester_8(klien):
+    c, _ = klien
+    a = c.post("/screening", json={**BERISIKO, "semester": 8}).get_json()
+    b = c.post("/screening", json={**BERISIKO, "semester": 9}).get_json()
+    assert a["probabilitas"] == b["probabilitas"]
+    assert c.post("/screening", json={**BERISIKO, "semester": 10}).status_code == 400

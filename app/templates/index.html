@@ -67,7 +67,7 @@
           </div>
           <div class="info-item">
             <div class="icon-box"><i class="bi bi-chat-heart"></i></div>
-            <div class="content"><h4>Kontak layanan konseling</h4><p>{{ kontak | replace('\\n', '<br>') | safe}}</p></div>
+            <div class="content"><h4>Kontak layanan konseling</h4><p>{{ kontak }}</p></div>
           </div>
           <div class="info-item">
             <div class="icon-box"><i class="bi bi-info-circle"></i></div>
@@ -83,8 +83,9 @@
             <div class="row gy-4">
               {% for q in kuesioner %}
               <div class="col-12">
-                <label class="butir-tanya" for="{{ q.id }}"><span class="no">{{ loop.index }}</span> {{ q.tanya }}</label>
+                <label class="butir-tanya" for="{{ q.id }}"><span class="no">{{ loop.index }}</span><span class="teks">{{ q.tanya }}</span></label>
                 <div class="bantuan" id="b_{{ q.id }}">{{ q.bantuan }}</div>
+                <div class="butir-isi">
                 {% if q.tipe == "angka" %}
                   <input id="{{ q.id }}" name="{{ q.id }}" type="number" class="form-control" inputmode="decimal" step="{{ q.langkah }}"
                          min="{{ q.min }}" max="{{ q.max }}" {% if not q.boleh_kosong_semester %}required{% endif %} aria-describedby="b_{{ q.id }}">
@@ -95,13 +96,15 @@
                   </select>
                 {% else %}
                   <div class="skala" role="radiogroup" aria-describedby="b_{{ q.id }}">
-                    <span class="ujung">{{ q.ujung[0] }}</span>
-                    {% for nilai, teks in q.opsi %}
-                    <label><input type="radio" name="{{ q.id }}" value="{{ nilai }}" required><span>{{ teks }}</span></label>
-                    {% endfor %}
-                    <span class="ujung">{{ q.ujung[1] }}</span>
+                    <div class="pilihan">
+                      {% for nilai, teks in q.opsi %}
+                      <label><input type="radio" name="{{ q.id }}" value="{{ nilai }}" required><span>{{ teks }}</span></label>
+                      {% endfor %}
+                    </div>
+                    <div class="ujung-baris"><span>{{ q.ujung[0] }}</span><span>{{ q.ujung[1] }}</span></div>
                   </div>
                 {% endif %}
+                </div>
               </div>
               {% endfor %}
               <div class="col-12">

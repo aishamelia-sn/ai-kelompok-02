@@ -6,17 +6,22 @@
 .fitur i{font-size:2rem;color:var(--accent-color)}
 .fitur h3{font-size:1.2rem;margin:12px 0 6px}
 .fitur p{margin:0}
-.butir-tanya{display:block;font-weight:600;color:var(--heading-color);font-size:1.05rem;margin-bottom:2px}
-.butir-tanya .no{display:inline-block;min-width:1.6em;color:var(--accent-color)}
-.bantuan{color:color-mix(in srgb,var(--default-color),transparent 25%);font-size:.875rem;margin-bottom:8px}
+.butir-tanya{display:flex;align-items:flex-start;gap:12px;font-weight:600;color:var(--heading-color);font-size:1.05rem;margin-bottom:2px}
+.butir-tanya .no{flex:0 0 1.8rem;color:var(--accent-color)}
+.butir-tanya .teks{flex:1}
+.bantuan{color:color-mix(in srgb,var(--default-color),transparent 25%);font-size:.875rem;margin:0 0 8px calc(1.8rem + 12px)}
 .contact .contact-form .form-control,.contact .contact-form .form-select{width:100%}
-.skala{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.skala{display:inline-block;max-width:100%}
+.pilihan{display:flex;gap:8px}
 .skala label{cursor:pointer}
 .skala label span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--garis);border-radius:10px;background:var(--surface-color)}
 .skala input{position:absolute;opacity:0}
 .skala input:checked+span{background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
 .skala input:focus-visible+span{outline:3px solid var(--accent-color);outline-offset:2px}
-.ujung{font-size:.8rem;color:color-mix(in srgb,var(--default-color),transparent 25%);width:100%}
+.ujung-baris{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:.8rem;color:color-mix(in srgb,var(--default-color),transparent 25%)}
+/* Hilangkan panah naik-turun pada kolom angka supaya nilai tidak berubah tanpa sengaja */
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .setuju{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
 .setuju input{margin-top:5px}
 .galat{color:var(--bahaya);font-weight:600;min-height:1.4em}
@@ -74,3 +79,7 @@ body>main{flex:1}
   .bar{width:90px}
   .urut{width:26px;height:26px}
 }
+
+.contact .contact-form .form-control,.contact .contact-form .form-select{width:100%}
+.butir-isi{margin-left:calc(1.8rem + 12px)}
+@media (max-width:576px){.butir-isi,.bantuan{margin-left:0}}

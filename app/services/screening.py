@@ -5,7 +5,7 @@ import joblib
 import pandas as pd
 from flask import current_app
 
-from .kuesioner import IPK_PENGGANTI, RENTANG  # noqa: E402  (satu sumber dengan form)
+from .kuesioner import IPK_PENGGANTI, RENTANG, SEMESTER_MAKS_MODEL  # noqa: E402  (satu sumber dengan form)
 
 DISCLAIMER = ("Hasil ini BUKAN diagnosis. Ini hanya perkiraan untuk membantu konselor menawarkan "
               "sesi konseling, dan kamu berhak menolak tanpa konsekuensi akademik.")
@@ -74,7 +74,10 @@ def prediksi(nilai):
     if paket is None:
         return None
     model, fitur = paket["model"], paket["fitur"]
-    proba = model.predict_proba(pd.DataFrame([{f: nilai[f] for f in fitur}]))[0]
+    masuk = {f: nilai[f] for f in fitur}
+    if "semester" in masuk:
+        masuk["semester"] = min(masuk["semester"], SEMESTER_MAKS_MODEL)
+    proba = model.predict_proba(pd.DataFrame([masuk]))[0]
     peta = {str(k): float(p) for k, p in zip(model.classes_, proba)}
     kategori = max(peta, key=peta.get)
     a = _ambang()
