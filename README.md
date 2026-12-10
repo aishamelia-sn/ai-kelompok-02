@@ -31,7 +31,7 @@ ai-kelompok-02/
 3. `python src/buat_model_awal.py`
 4. `python run.py` lalu buka http://localhost:5000
 5. Halaman konselor: http://localhost:5000/prioritas?token=<KONSELOR_TOKEN> (tambah `&format=json` untuk JSON)
-6. Uji: `python -m pytest tests -v` (30 tes)
+6. Uji: `python -m pytest tests -v`
 
 ## Catatan `.env`
 Aplikasi ini **tidak memakai API key apa pun**. `.env` hanya berisi `KONSELOR_TOKEN` (kata sandi buatan sendiri untuk halaman konselor),
