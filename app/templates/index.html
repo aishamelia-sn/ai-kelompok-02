@@ -79,6 +79,10 @@
         <div class="contact-form">
           <h3>Isi kuesioner</h3>
           <p>Jawab sesuai kondisimu belakangan ini. Semua pertanyaan wajib diisi.</p>
+          <div class="progres" id="progres" aria-live="polite">
+            <div class="progres-teks"><span id="progres-teks">0 dari {{ kuesioner|length }} terjawab</span></div>
+            <div class="progres-bar" role="progressbar" aria-valuemin="0" aria-valuemax="{{ kuesioner|length }}" aria-valuenow="0"><span id="progres-isi"></span></div>
+          </div>
           <form id="form-skrining" novalidate>
             <div class="row gy-4">
               {% for q in kuesioner %}
@@ -121,6 +125,10 @@
             <h2 id="h-kategori"></h2>
             <p id="h-pesan"></p>
             <p id="h-proba" class="proba"></p>
+            <div id="h-kode-box" class="kode-box" hidden>
+              <p class="kode-judul">Kode hasilmu: <strong id="h-kode"></strong></p>
+              <p>Kode ini acak, bukan nama atau NIM. Kalau kamu bersedia ditawari sesi, sebutkan kode ini ke konselor supaya hasilnya bisa dicocokkan. Kalau tidak bersedia, abaikan saja; tidak ada yang tahu ini hasilmu.</p>
+            </div>
             <p id="h-catatan" class="catatan" hidden></p>
             <p id="h-disc" class="catatan"></p>
             <p>Kontak layanan konseling: <strong id="h-kontak"></strong></p>
@@ -152,6 +160,11 @@
       <div class="faq-item">
         <h3>Bagaimana jika hasilnya "tinggi"?</h3>
         <div class="faq-content"><p>Kamu akan disarankan mempertimbangkan sesi konseling. Kamu berhak menolak tanpa konsekuensi akademik. Jika kamu merasa perlu bicara dengan seseorang, hubungi kontak layanan konseling di halaman ini.</p></div>
+        <i class="faq-toggle bi bi-chevron-right"></i>
+      </div>
+      <div class="faq-item">
+        <h3>Apakah konselor tahu ini hasilku?</h3>
+        <div class="faq-content"><p>Tidak otomatis. Konselor hanya melihat kode acak, waktu, dan probabilitas. Konselor baru tahu itu hasilmu kalau kamu sendiri menyebutkan kode hasilmu kepada mereka.</p></div>
         <i class="faq-toggle bi bi-chevron-right"></i>
       </div>
       <div class="faq-item">

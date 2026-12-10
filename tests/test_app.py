@@ -202,3 +202,26 @@ def test_semester_9_atau_lebih_sama_dengan_semester_8(klien):
     b = c.post("/screening", json={**BERISIKO, "semester": 9}).get_json()
     assert a["probabilitas"] == b["probabilitas"]
     assert c.post("/screening", json={**BERISIKO, "semester": 10}).status_code == 400
+
+
+# ---- Kode hasil: mahasiswa menerima kode yang sama dengan yang tampil di daftar konselor ----
+def test_kode_hasil_cocok_dengan_daftar_konselor(klien):
+    c, _ = klien
+    j = c.post("/screening", json=BERISIKO).get_json()
+    assert j["kategori"] == "tinggi" and j["id_responden"].startswith("R") and len(j["id_responden"]) == 9
+    d = c.get("/prioritas?format=json", headers={"X-Konselor-Token": TOKEN}).get_json()["daftar"]
+    assert j["id_responden"] in [x["id_responden"] for x in d]
+
+
+def test_halaman_utama_memuat_kotak_kode(klien):
+    c, _ = klien
+    html = c.get("/").get_data(as_text=True)
+    assert 'id="h-kode"' in html and "Apakah konselor tahu ini hasilku?" in html
+
+
+# ---- Penunjuk progres pengisian ----
+def test_halaman_utama_memuat_penunjuk_progres(klien):
+    c, _ = klien
+    html = c.get("/").get_data(as_text=True)
+    assert 'id="progres-teks"' in html and 'id="progres-isi"' in html and 'role="progressbar"' in html
+    assert "0 dari 8 terjawab" in html
