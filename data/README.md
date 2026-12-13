@@ -4,7 +4,7 @@
 
 Dataset `kuesioner_stres.csv` merupakan data sintetis (bukan data klinis) yang berisi 800 responden. Dataset dibuat menggunakan script `src/buat_dataset.py` dengan seed 2.
 
-Dataset ini digunakan untuk penelitian dan pengembangan aplikasi skrining risiko stres mahasiswa. Dataset tidak memuat nama maupun NIM responden.
+Dataset ini digunakan untuk penelitian dan pengembangan aplikasi skrining risiko stres mahasiswa. Dataset tidak memuat nama, NIM, maupun jenis kelamin responden.
 
 ## 2. Kamus Data
 
@@ -23,22 +23,20 @@ Dataset ini digunakan untuk penelitian dan pengembangan aplikasi skrining risiko
 
 ## 3. Distribusi Kelas
 
-Berdasarkan dokumentasi dataset, proporsi kelas adalah:
+Berdasarkan hasil pemeriksaan file CSV:
 
-| Kelas Risiko Stres | Proporsi |
-|---|---:|
-| Rendah | 41,9% |
-| Sedang | 38,9% |
-| Tinggi | 19,2% |
-
-Jumlah responden setiap kelas perlu diverifikasi langsung dari file CSV.
+| Kelas Risiko Stres | Jumlah | Proporsi |
+|---|---:|---:|
+| Rendah | 335 | 41,88% |
+| Sedang | 311 | 38,88% |
+| Tinggi | 154 | 19,25% |
+| **Total** | **800** | **100%** |
 
 ## 4. Catatan Privasi dan Penggunaan Data
 
 - Dataset yang tersedia merupakan data sintetis, bukan data klinis.
-- Dataset tidak menggunakan nama dan NIM.
-- Jenis kelamin merupakan atribut sensitif dan hanya digunakan untuk audit fairness.
-- Label risiko stres termasuk data kesehatan spesifik.
+- Dataset tidak menggunakan nama, NIM, maupun jenis kelamin.
+- Label risiko stres termasuk data kesehatan spesifik sintetis.
 - Data nyata dari kuesioner hanya boleh digunakan dengan lembar persetujuan.
 - Data nyata tidak boleh diunggah ke GitHub.
 
