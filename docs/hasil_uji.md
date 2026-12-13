@@ -24,7 +24,7 @@ Hasil otomatis: 33 tes lulus, 0 gagal (33,68 detik)
 
 | 4 | dukungan\_sosial kosong | test\_4\_field\_kosong | HTTP 400, tanpa prediksi | Lulus |
 
-| 5 | Privasi log | test\_5\_privasi\_log | Log hanya id acak, waktu, kategori | Lulus |
+| 5 | Privasi log | test\_5\_privasi\_log | Tidak menyimpan nama atau NIM; log menggunakan ID acak, waktu, kategori, dan probabilitas tinggi sesuai implementasi | Lulus |
 
 | 6 | Halaman /prioritas | test\_6\_halaman\_konselor | Terurut menurut probabilitas tinggi + catatan tinjauan konselor | Lulus |
 
