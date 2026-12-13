@@ -11,7 +11,6 @@ Dataset ini digunakan untuk penelitian dan pengembangan aplikasi skrining risiko
 | Kolom | Tipe Data | Keterangan | Data Pribadi |
 |---|---|---|---|
 | id_responden | Teks | Kode acak responden (R1000...), bukan NIM | Tidak |
-| jenis_kelamin | Kategori L/P | Digunakan untuk audit fairness, bukan fitur model | Atribut sensitif |
 | semester | Integer (1–8) | Semester yang sedang dijalani | Tidak |
 | beban_sks | Integer (12–24) | Jumlah SKS yang diambil | Tidak |
 | jam_tidur | Integer (3–10) | Rata-rata jam tidur per hari | Terkait kesehatan |
