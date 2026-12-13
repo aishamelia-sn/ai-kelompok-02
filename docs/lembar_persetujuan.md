@@ -1,68 +1,44 @@
-\# Lembar Persetujuan Responden
+# Lembar Persetujuan Responden
 
+**Penelitian:** Klasifikasi Tingkat Risiko Stres Mahasiswa (Tugas Kuliah Artificial Intelligence, Informatika UNP, Kelompok 2).
 
+## Tujuan
 
-Penelitian: Klasifikasi Tingkat Risiko Stres Mahasiswa (tugas kuliah Artificial Intelligence,
+Kuesioner ini membantu konselor memprioritaskan mahasiswa yang lebih dahulu DITAWARI sesi konseling. Hasil sistem BUKAN diagnosis medis atau psikologis dan bukan penilaian akademik.
 
-Informatika UNP, Kelompok 2)
+## Data yang Dikumpulkan
 
-
-
-\## Tujuan
-
-Kuesioner ini membantu konselor memprioritaskan siapa yang lebih dulu DITAWARI sesi
-
-konseling. Hasilnya BUKAN diagnosis dan bukan penilaian kesehatan.
-
-
-
-\## Data yang dikumpulkan
-
-Semester, beban SKS, jam tidur, jam layar, jam kerja per minggu, hari olahraga per minggu,
-
-dukungan sosial (skala 1-5), dan IPK terakhir (boleh dikosongkan untuk semester 1).
+Semester, beban SKS, jam tidur, jam layar, jam kerja per minggu, hari olahraga per minggu, dukungan sosial (skala 1–5), dan IPK terakhir (boleh dikosongkan untuk semester 1).
 
 Kami TIDAK meminta nama, NIM, email, atau nomor telepon.
 
+## Bagaimana Data Dipakai
 
+- Jawaban digunakan untuk tujuan penelitian dan tugas kuliah ini.
+- Responden mendapatkan kode hasil acak yang bukan nama atau NIM.
+- Daftar hasil hanya dapat dilihat konselor yang berwenang, tidak oleh dosen atau mahasiswa lain.
 
-\## Bagaimana data dipakai
+## Hak Responden
 
-\- Jawaban dipakai hanya untuk tujuan di atas dan untuk tugas kuliah ini.
+- Mengisi kuesioner bersifat sukarela.
+- Responden boleh berhenti kapan saja dan menarik persetujuan tanpa alasan.
+- Responden boleh menolak tawaran konseling tanpa konsekuensi akademik.
+- Jika ingin bertanya, menarik persetujuan, atau meminta penghapusan data, responden dapat menghubungi peneliti melalui kontak di bawah.
+- Aplikasi belum memiliki fitur penghapusan data otomatis.
 
-\- Kamu mendapat kode hasil acak. Kode itu bukan nama atau NIM.
+## Kontak
 
-\- Daftar hasil hanya dapat dilihat konselor yang berwenang, tidak oleh dosen atau
+**Layanan Konseling Kampus:**
 
-&#x20; mahasiswa lain.
+Telepon: 0811000112345
 
+**Peneliti (Kelompok 2):**
 
+Telepon: 083131709203
 
-\## Hak kamu
+## Pernyataan Persetujuan
 
-\- Mengisi kuesioner bersifat sukarela.
+[ ] Saya sudah membaca dan memahami penjelasan di atas.
 
-\- Boleh berhenti kapan saja dan menarik persetujuan tanpa alasan.
-
-\- Boleh menolak tawaran konseling tanpa konsekuensi akademik.
-
-\- Jika ingin menanyakan atau meminta penghapusan datamu, hubungi peneliti (kontak di bawah).
-
-&#x20; Aplikasi belum memiliki fitur hapus data otomatis.
-
-
-
-\## Kontak
-
-Layanan konseling kampus: \[0811000112345]
-
-Peneliti (Kelompok 2): \[083131709203]
-
-
-
-\## Pernyataan
-
-\[ ] Saya sudah membaca dan memahami penjelasan di atas.
-
-\[ ] Saya setuju mengisi kuesioner ini secara sukarela.
+[ ] Saya setuju mengisi kuesioner ini secara sukarela.
 
