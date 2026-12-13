@@ -1,66 +1,92 @@
-\# Lembar Persetujuan Responden
+\# Kajian UU No. 27 Tahun 2022 (PDP) untuk Sistem Skrining Risiko Stres
 
 
 
-Penelitian: Klasifikasi Tingkat Risiko Stres Mahasiswa (tugas kuliah Artificial Intelligence,
-
-Informatika UNP, Kelompok 2)
+Disusun oleh: Fatinah Khairunnisa (QA \& Ethics Officer), 13 Desember 2026
 
 
 
-\## Tujuan
+\## 1. Ruang lingkup
 
-Kuesioner ini membantu konselor memprioritaskan siapa yang lebih dulu DITAWARI sesi
+Data pada proyek ini sintetis (800 responden, bukan data pribadi nyata). Kajian ini menilai
 
-konseling. Hasilnya BUKAN diagnosis dan bukan penilaian kesehatan.
-
-
-
-\## Data yang dikumpulkan
-
-Semester, beban SKS, jam tidur, jam layar, jam kerja per minggu, hari olahraga per minggu,
-
-dukungan sosial (skala 1-5), dan IPK terakhir (opsional untuk semester 1).
-
-Kami TIDAK meminta nama, NIM, email, atau nomor telepon.
+bagaimana sistem harus patuh JIKA dipakai pada mahasiswa sungguhan.
 
 
 
-\## Bagaimana data dipakai
+\## 2. Klasifikasi data
 
-\- Jawaban dipakai hanya untuk tujuan di atas dan untuk tugas kuliah ini.
+Skor dan kategori risiko stres adalah data dan informasi kesehatan, termasuk kesehatan
 
-\- Kamu mendapat kode acak. Kode itu bukan nama atau NIM.
+mental (Pasal 4 ayat (2) huruf a beserta penjelasannya), sehingga tergolong data pribadi
 
-\- Daftar hasil hanya dapat dilihat konselor yang berwenang, tidak oleh dosen atau
+spesifik. Penjelasan UU menyebut data spesifik berdampak lebih besar, antara lain diskriminasi.
 
-&#x20; mahasiswa lain.
+Jenis kelamin adalah data pribadi umum; di sistem ini hanya ada di dataset untuk audit,
 
-
-
-\## Hak kamu
-
-\- Mengisi kuesioner bersifat sukarela.
-
-\- Boleh berhenti kapan saja dan menarik persetujuan tanpa alasan.
-
-\- Boleh menolak tawaran konseling tanpa konsekuensi akademik.
-
-\- Boleh meminta penghapusan datamu dengan menyebutkan kode hasilmu.
+tidak dikumpulkan aplikasi dan tidak menjadi fitur.
 
 
 
-\## Kontak
-
-Kontak layanan konseling kampus: \[ISI KONTAK RESMI UNIT LAYANAN KONSELING UNP]
-
-Kontak peneliti (kelompok): \[ISI]
+\## 3. Pemetaan pasal dan penerapan di aplikasi
 
 
 
-\## Pernyataan
+| Pasal | Ketentuan | Penerapan di aplikasi | Status |
 
-\[ ] Saya sudah membaca dan memahami penjelasan di atas.
+|---|---|---|---|
 
-\[ ] Saya setuju mengisi kuesioner ini secara sukarela.
+| 20 ayat (1), (2) huruf a; 22 ayat (4) | Persetujuan eksplisit, jelas, bahasa sederhana | Kotak persetujuan di form; lembar persetujuan (docs/lembar\_persetujuan.md) | Terpenuhi |
+
+| 27, 28 | Pemrosesan terbatas, sah, transparan, sesuai tujuan | 8 butir saja; tanpa nama/NIM; tujuan hanya prioritas tawaran konseling | Terpenuhi |
+
+| 9, 40 ayat (1) | Tarik persetujuan; pemrosesan dihentikan | Jawaban kuesioner tidak disimpan; mahasiswa boleh mengabaikan kode hasil | Sebagian: belum ada fitur hapus data; permintaan lewat peneliti |
+
+| 10 ayat (1) | Keberatan atas keputusan otomatis/pemrofilan | Sistem hanya memberi prioritas; selalu ditinjau konselor; boleh menolak tanpa konsekuensi akademik | Sebagian: saluran keberatan belum dibangun |
+
+| 34 | Penilaian dampak untuk pemrosesan berisiko tinggi | Dokumen ini sebagai penilaian awal | Awal |
+
+| 35, 36, 38, 39 ayat (2) | Keamanan dan kerahasiaan | Token konselor; log tanpa identitas; label tinggi hanya untuk konselor | Sebagian: lihat risiko |
+
+
+
+\## 4. Risiko dan mitigasi
+
+\- Token konselor lewat URL dapat tersimpan di riwayat browser dan log server. Usulan: login
+
+&#x20; konselor atau token lewat header.
+
+\- Waktu masuk sampai menit di /prioritas dapat membantu re-identifikasi. Usulan: bulatkan
+
+&#x20; ke jam atau hari.
+
+\- Log menyimpan p\_tinggi (tambahan dari panduan) untuk pengurutan; ini data kesehatan
+
+&#x20; turunan dan perlu persetujuan kelompok.
+
+\- Salah label dan stigma: 19 kasus sedang diprediksi tinggi. Hasil bukan diagnosis;
+
+&#x20; konselor meninjau.
+
+\- k-anonymity (jenis kelamin + semester + SKS mentah) k = 1; dengan rentang SKS k = 7.
+
+
+
+\## 5. Jawaban pertanyaan checkpoint 4
+
+Pasal paling relevan: 4 ayat (2) huruf a (data kesehatan = data spesifik); 20 dan 22
+
+(persetujuan eksplisit); 27 dan 28 (minimalisasi dan tujuan); 9 dan 40 (tarik persetujuan);
+
+10 (keberatan atas keputusan otomatis); 34 (penilaian dampak); 35, 36, 38, 39 (keamanan).
+
+Penerapannya ada di tabel bagian 3.
+
+
+
+\## 6. Keterbatasan
+
+Kajian ini bukan nasihat hukum. Nomor pasal perlu dirujuk pada naskah resmi
+
+(jdih.komdigi.go.id); peraturan pelaksana dapat berubah.
 
