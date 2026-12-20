@@ -33,6 +33,9 @@ ai-kelompok-02/
 5. Halaman konselor: http://localhost:5000/prioritas?token=<KONSELOR_TOKEN> (tambah `&format=json` untuk JSON)
 6. Uji: `python -m pytest tests -v`
 
+## Catatan `.env`
+Aplikasi ini **tidak memakai API key apa pun**. `.env` hanya berisi `KONSELOR_TOKEN` (kata sandi buatan sendiri untuk halaman konselor), `KONTAK_KONSELING` (kontak resmi Unit Layanan Konseling kampus), dan `DB_PATH`. File `.env` tidak boleh di-commit.
+
 ## Sumber tampilan dan lisensi
 Tampilan memakai tema **Style** dari BootstrapMade (https://bootstrapmade.com/style-bootstrap-portfolio-template/),
 lisensi: https://bootstrapmade.com/license/. Aset tema ada di `app/static/tema/`; tautan kredit di footer (`base.html`) harus tetap ada.
