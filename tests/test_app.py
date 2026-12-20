@@ -225,3 +225,22 @@ def test_halaman_utama_memuat_penunjuk_progres(klien):
     html = c.get("/").get_data(as_text=True)
     assert 'id="progres-teks"' in html and 'id="progres-isi"' in html and 'role="progressbar"' in html
     assert "0 dari 8 terjawab" in html
+
+
+# ---- Profil tim di bagian Tentang ----
+def test_halaman_utama_memuat_profil_tim(klien):
+    c, _ = klien
+    html = c.get("/").get_data(as_text=True)
+    for nama in ["Zilfiani Rahmah", "Alifah Zakiyah", "Mildvi Rahmatillah",
+                 "Aishamelia Shafauzahra Nashri", "Fatinah Khairunnisa Marzel"]:
+        assert nama in html
+    assert html.count('class="anggota"') == 5
+
+
+# ---- Info layanan konseling kampus (Pusat Layanan BK LP3S UNP) ----
+def test_halaman_utama_memuat_info_layanan_konseling(klien):
+    c, _ = klien
+    html = c.get("/").get_data(as_text=True)
+    assert 'id="layanan"' in html and "Pusat Layanan BK LP3S UNP" in html
+    assert "pusatlayananbk@unp.ac.id" in html and "Bagonjong" in html
+    assert "#layanan" in html          # tautan menu ke bagian layanan

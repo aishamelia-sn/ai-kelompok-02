@@ -96,3 +96,35 @@ body>main{flex:1}
 .progres-teks{font-size:.88rem;color:#5a6b7d;margin-bottom:6px}
 .progres-bar{height:8px;background:#e6edf5;border-radius:99px;overflow:hidden}
 .progres-bar span{display:block;height:100%;width:0;background:var(--accent-color);border-radius:99px;transition:width .25s ease}
+
+/* Profil tim (bagian Tentang). Foto: app/static/img/tim/<nama>.jpg, bila belum ada tampil inisial */
+.tim{margin-top:56px}
+.anggota{text-align:center;background:var(--surface-color);border-radius:1rem;padding:22px 14px;height:100%;box-shadow:0 10px 30px color-mix(in srgb,var(--default-color),transparent 92%)}
+.foto-tim{position:relative;width:112px;height:112px;margin:0 auto 14px;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--accent-color) 14%,var(--surface-color));border:3px solid color-mix(in srgb,var(--accent-color) 25%,var(--surface-color))}
+.foto-tim .inisial{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:var(--accent-color);letter-spacing:1px}
+.foto-tim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.anggota h3{font-size:1.02rem;line-height:1.3;margin:0 0 4px}
+.anggota .peran{margin:0 0 2px;font-size:.88rem;color:var(--accent-color);font-weight:600}
+.anggota .nim{margin:0;font-size:.82rem;color:color-mix(in srgb,var(--default-color),transparent 30%)}
+.dosen{margin:26px 0 0;font-size:.92rem;color:color-mix(in srgb,var(--default-color),transparent 25%)}
+
+/* Info layanan konseling kampus */
+.kartu-bk{background:var(--surface-color);border-radius:1rem;padding:26px;height:100%;box-shadow:0 10px 30px color-mix(in srgb,var(--default-color),transparent 92%)}
+.kartu-bk h3{font-size:1.25rem;margin:0 0 14px}
+.info-bk{list-style:none;margin:0 0 16px;padding:0}
+.info-bk li{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.info-bk i{font-size:1.25rem;color:var(--accent-color);margin-top:2px}
+.info-bk strong{display:block;font-size:.85rem;color:color-mix(in srgb,var(--default-color),transparent 30%);font-weight:600}
+.info-bk span{display:block;word-break:break-word}
+.aksi-bk{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.aksi-bk .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;font-size:.92rem}
+.sumber-bk{font-size:.8rem;margin:0;color:color-mix(in srgb,var(--default-color),transparent 35%)}
+.judul-kecil{font-size:1.05rem;margin:0 0 10px}
+.daftar-bk{list-style:none;margin:0 0 18px;padding:0}
+.daftar-bk li{display:flex;gap:8px;margin-bottom:6px}
+.daftar-bk i{color:var(--rendah)}
+.kegiatan-bk{background:var(--surface-color);border-radius:.9rem;padding:16px;height:100%;box-shadow:0 6px 20px color-mix(in srgb,var(--default-color),transparent 94%)}
+.kegiatan-bk i{font-size:1.5rem;color:var(--accent-color)}
+.kegiatan-bk h4{font-size:.98rem;margin:8px 0 4px}
+.kegiatan-bk p{font-size:.86rem;margin:0}
+.catatan-bk{margin:16px 0 0;font-size:.9rem;background:color-mix(in srgb,var(--accent-color) 8%,var(--surface-color));border-left:4px solid var(--accent-color);padding:10px 14px;border-radius:4px}

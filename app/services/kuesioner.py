@@ -14,7 +14,7 @@ KUESIONER = [
      "bantuan": "Isi angka 12 sampai 24."},
     {"id": "jam_tidur", "tipe": "angka", "min": 3, "max": 10, "nama": "jam tidur per hari", "langkah": 0.5,
      "tanya": "Dalam sebulan terakhir, rata-rata berapa jam kamu tidur setiap hari?",
-     "bantuan": "Isi angka 3 sampai 10 jam. Boleh desimal, misalnya 6,5."},
+     "bantuan": "Isi angka 3 sampai 10 jam. Boleh desimal, gunakan titik, misalnya 6.5."},
     {"id": "jam_kerja", "tipe": "angka", "min": 0, "max": 40, "nama": "jam kerja per minggu", "langkah": 1,
      "tanya": "Berapa jam per minggu kamu bekerja paruh waktu (kerja sampingan atau freelance)?",
      "bantuan": "Isi 0 jika kamu tidak bekerja."},
@@ -31,7 +31,7 @@ KUESIONER = [
      "opsi": [(1, "1"), (2, "2"), (3, "3"), (4, "4"), (5, "5")], "ujung": ("Tidak terdukung", "Sangat terdukung")},
     {"id": "ipk", "tipe": "angka", "min": 0, "max": 4, "nama": "IPK", "langkah": 0.01,
      "tanya": "Berapa IPK terakhirmu?",
-     "bantuan": "Isi dengan titik atau koma desimal, skala 0 sampai 4, misalnya 3,25. "
+     "bantuan": "Isi dengan titik sebagai tanda desimal, skala 0 sampai 4, misalnya 3.25. "
                 "Mahasiswa semester 1 yang belum punya IPK boleh mengosongkannya.",
      "boleh_kosong_semester": 1},
 ]

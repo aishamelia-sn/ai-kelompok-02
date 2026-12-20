@@ -47,6 +47,36 @@
       <div class="col-md-4" data-aos="fade-up" data-aos-delay="300"><div class="fitur"><i class="bi bi-hand-thumbs-up"></i><h3>Kamu yang memutuskan</h3><p>Kamu boleh menolak tawaran konseling tanpa konsekuensi akademik.</p></div></div>
     </div>
   </div>
+  <!-- Profil tim. Foto: simpan di app/static/img/tim/ dengan nama sesuai kolom "foto". Bila file belum ada, tampil inisial. -->
+  {% set tim = [
+    {"nama": "Zilfiani Rahmah", "nim": "25343036", "peran": "Ketua / Project Manager", "foto": "zilfiani.jpeg"},
+    {"nama": "Alifah Zakiyah", "nim": "25343004", "peran": "Data Engineer", "foto": "alifah.jpeg"},
+    {"nama": "Mildvi Rahmatillah", "nim": "25343021", "peran": "Model Engineer", "foto": "mildvi.jpeg"},
+    {"nama": "Aishamelia Shafauzahra Nashri", "nim": "25343040", "peran": "App / Integration Engineer", "foto": "aisha.jpg"},
+    {"nama": "Fatinah Khairunnisa Marzel", "nim": "25343170", "peran": "QA &amp; Ethics Officer", "foto": "fatinah.jpeg"}
+  ] %}
+  <div class="container tim" id="tim">
+    <div class="section-title" data-aos="fade-up">
+      <h2>Tim kami</h2>
+      <p>Kelompok 2, mata kuliah Artificial Intelligence, Informatika UNP</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      {% for m in tim %}
+      <div class="col-6 col-md-4 col-lg" data-aos="fade-up" data-aos-delay="{{ 100 + loop.index0 * 80 }}">
+        <div class="anggota">
+          <div class="foto-tim" aria-hidden="true">
+            <span class="inisial">{{ m.nama.split()[0][0] }}{{ m.nama.split()[1][0] }}</span>
+            <img src="{{ url_for('static', filename='img/tim/' + m.foto) }}" alt="Foto {{ m.nama }}" loading="lazy" onerror="this.remove()">
+          </div>
+          <h3>{{ m.nama }}</h3>
+          <p class="peran">{{ m.peran|safe }}</p>
+          <p class="nim">{{ m.nim }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="dosen text-center">Dosen pengampu: Dr. Yeka Hendriyani, S.Kom., M.Kom.</p>
+  </div>
 </section>
 
 <!-- Kuesioner -->
@@ -134,6 +164,68 @@
             <p>Kontak layanan konseling: <strong id="h-kontak"></strong></p>
           </section>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Layanan konseling kampus. Sumber: situs resmi Pusat Layanan BK LP3S UNP (lp3s.unp.ac.id/plbk), diperiksa 20 Des 2026.
+     Isi jam_layanan, layanan_mahasiswa, dan fasilitas di bawah SETELAH dikonfirmasi ke pihak BK-LP3S; bagian yang kosong otomatis tidak ditampilkan. -->
+{% set bk = {
+  "nama": "Pusat Layanan BK LP3S UNP",
+  "lokasi": "Rektorat Bagonjong Lt. 3, UNP Air Tawar Barat, Padang",
+  "telepon": "08116611026",
+  "email": "pusatlayananbk@unp.ac.id",
+  "peta": "https://www.google.com/maps/search/?api=1&query=Gedung+Bagonjong+Universitas+Negeri+Padang",
+  "situs": "https://lp3s.unp.ac.id/plbk/",
+  "jam_layanan": "",
+  "layanan_mahasiswa": [],
+  "fasilitas": []
+} %}
+{% set kegiatan = [
+  {"ikon": "bi-people", "judul": "Konseling klasikal", "ket": "Layanan konseling dalam kelompok besar, misalnya sesi tentang ketahanan keluarga untuk tenaga kependidikan UNP (Juli 2024)."},
+  {"ikon": "bi-heart-pulse", "judul": "Bakti konseling", "ket": "Pendampingan untuk mengurangi trauma korban bencana banjir bandang di Agam (Mei 2024)."},
+  {"ikon": "bi-journal-text", "judul": "Workshop identifikasi masalah mahasiswa", "ket": "Penyusunan instrumen untuk mengidentifikasi masalah yang dialami mahasiswa (Juli 2023)."}
+] %}
+<section id="layanan" class="section layanan">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Layanan konseling</h2>
+    <p>Kalau kamu ingin bicara langsung dengan konselor</p>
+  </div>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5" data-aos="fade-up" data-aos-delay="100">
+        <div class="kartu-bk">
+          <h3>{{ bk.nama }}</h3>
+          <ul class="info-bk">
+            <li><i class="bi bi-geo-alt"></i><div><strong>Lokasi</strong><span>{{ bk.lokasi }}</span></div></li>
+            <li><i class="bi bi-telephone"></i><div><strong>Telepon</strong><span>{{ bk.telepon }}</span></div></li>
+            <li><i class="bi bi-envelope"></i><div><strong>Email</strong><span>{{ bk.email }}</span></div></li>
+            <li><i class="bi bi-clock"></i><div><strong>Jam layanan</strong><span>{% if bk.jam_layanan %}{{ bk.jam_layanan }}{% else %}Hubungi telepon atau email di atas untuk memastikan jadwal terbaru.{% endif %}</span></div></li>
+          </ul>
+          <div class="aksi-bk">
+            <a class="btn btn-primary" href="{{ bk.peta }}" target="_blank" rel="noopener"><i class="bi bi-map"></i> Lihat di peta</a>
+            <a class="btn btn-outline" href="{{ bk.situs }}" target="_blank" rel="noopener">Situs resmi</a>
+          </div>
+          <p class="sumber-bk">Informasi dari situs resmi Pusat Layanan BK LP3S UNP, diperiksa 20 Des 2026.</p>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-up" data-aos-delay="200">
+        {% if bk.layanan_mahasiswa %}
+        <h3 class="judul-kecil">Layanan untuk mahasiswa</h3>
+        <ul class="daftar-bk">{% for l in bk.layanan_mahasiswa %}<li><i class="bi bi-check2-circle"></i>{{ l }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if bk.fasilitas %}
+        <h3 class="judul-kecil">Fasilitas</h3>
+        <ul class="daftar-bk">{% for f in bk.fasilitas %}<li><i class="bi bi-check2-circle"></i>{{ f }}</li>{% endfor %}</ul>
+        {% endif %}
+        <h3 class="judul-kecil">Kegiatan yang tercatat di situs resmi</h3>
+        <div class="row g-3">
+          {% for k in kegiatan %}
+          <div class="col-md-6 col-xl-4"><div class="kegiatan-bk"><i class="bi {{ k.ikon }}"></i><h4>{{ k.judul }}</h4><p>{{ k.ket }}</p></div></div>
+          {% endfor %}
+        </div>
+        <p class="catatan-bk"><i class="bi bi-info-circle"></i> Rincian layanan untuk mahasiswa, fasilitas ruang konseling, dan cara membuat janji belum dicantumkan di situs resmi. Silakan tanyakan langsung lewat kontak di samping. Kamu boleh datang atau menolak tawaran konseling kapan saja.</p>
       </div>
     </div>
   </div>
